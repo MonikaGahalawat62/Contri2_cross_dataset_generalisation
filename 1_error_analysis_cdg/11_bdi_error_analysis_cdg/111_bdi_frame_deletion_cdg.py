@@ -63,8 +63,9 @@ def interpolate_error_frames(input_path, inter_file_path):
                             header=["frame", "timestamp", "pose_Rx", "pose_Ry", "pose_Rz"], index=False)
 
 
-initial_path = "./../../../../Desktop/Regression_analysis/01_actual_data/0_bdi/"
-outer_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/"
+base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
+initial_path = base_path + "01_actual_data/0_bdi/"
+outer_path = base_path + "1_preprocessed_data/"
 deleted_frame_path = outer_path + "error_info/bdi"
 print("Train data")
 train_path = initial_path
