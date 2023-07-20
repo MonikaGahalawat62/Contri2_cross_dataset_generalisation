@@ -23,8 +23,8 @@ base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
 initial_dir = base_path + "3_final_pose_data/"
 bdi_folder_path = base_path + "3_final_pose_data/3_bdi_final/"
 avec_folder_path = base_path + "3_final_pose_data/3_avec_final/"
-output_dir = base_path + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "/config3_bdi_avec_csv/"
+output_dir = base_path + "4_kineme_input_features/onfigs_seg" + str(segment_length) + "_fps" + \
+             str(frame_per_second) + "/config3_bdi_avec_csv/c"
 bdi_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_control_files.csv", header=None))
 bdi_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_patient_files.csv", header=None))
 avec_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_control_files.csv", header=None))
