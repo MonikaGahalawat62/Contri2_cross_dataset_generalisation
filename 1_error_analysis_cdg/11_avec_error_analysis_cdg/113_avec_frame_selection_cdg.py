@@ -51,7 +51,8 @@ def frame_selection_avec(avec_input_path, avec_output_path):
                                index=False)
 
 
-initial_path = "./../../../../Desktop/Cross_dataset_generalisation/2_initial_pose_data/2_avec_initial/"
+base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
+initial_path = base_path + "2_initial_pose_data/2_avec_initial/"
 outer_path = "./../../../../Desktop/Cross_dataset_generalisation/3_final_pose_data/3_avec_final/"
 train_input_path = initial_path
 train_output_path = outer_path
