@@ -58,8 +58,9 @@ def finding_errors(input_path, output_path, folder_name):
                                              header=column_header, index=False)
 
 
-initial_path = "./../../../../Desktop/Regression_analysis/01_actual_data/0_bdi/"
-outer_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/"
+base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
+initial_path = base_path + "01_actual_data/0_bdi/"
+outer_path = base_path + "1_preprocessed_data/"
 print("Train data")
 train_input = initial_path
 train_output = outer_path + "error_info/"
