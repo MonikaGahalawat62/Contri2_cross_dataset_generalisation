@@ -27,8 +27,9 @@ def final_preprocess(input_path, output_path):
                            index=False)
 
 
-initial_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_bdi/"
-outer_path = "./../../../../Desktop/Regression_analysis/2_initial_pose_data/2_bdi_initial/"
+base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
+initial_path = base_path + "1_preprocessed_data/1_bdi/"
+outer_path = base_path + "2_initial_pose_data/2_bdi_initial/"
 train_input_path = initial_path
 train_output_path = outer_path
 final_preprocess(train_input_path, train_output_path)
