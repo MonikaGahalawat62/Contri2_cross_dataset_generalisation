@@ -1,3 +1,4 @@
+# Code to create the train and test files for creating the kineme feature matrices
 import numpy as np
 import pandas as pd
 
@@ -194,4 +195,3 @@ def kineme_input_test(data_list, input_dir_path, output_dir_path, len_kineme_tra
                                   index=False, header=False)
     test_video_data.to_csv(output_dir_path + "test_video_index_ts" + str(segment_length) + ".csv", index=False,
                            header=False)
-
