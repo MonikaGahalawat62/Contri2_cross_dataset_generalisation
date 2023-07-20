@@ -5,8 +5,10 @@ import pandas as pd
 
 def frame_selection_avec(avec_input_path, avec_output_path):
     list_files = os.listdir(avec_input_path)
+    print(len(list_files))
+    count = 1
     for each_file in list_files:
-        print(each_file)
+        print(count, each_file)
         actual_file_path = avec_input_path + each_file
         actual_output_path = avec_output_path + each_file
         read_each_file = pd.read_csv(actual_file_path)
@@ -15,7 +17,6 @@ def frame_selection_avec(avec_input_path, avec_output_path):
         # print(each_file_shape)
         if each_file_shape[0] < 3000:
             print("This file has less")
-            break
         # for more than 2 minutes
         elif 3000 <= each_file_shape[0] < 5400:
             print("for more than 2 mins")
@@ -29,11 +30,10 @@ def frame_selection_avec(avec_input_path, avec_output_path):
             new_file_df = read_each_file.drop(read_each_file.index[::3])
             final_each_file = new_file_df.head(3000)
             print(final_each_file.shape)
-            break
         # for more than 4 minutes
         elif 7200 <= each_file_shape[0] < 9000:
             print("for more than 4 mins")
-            print(read_each_file)
+            # print(read_each_file)
             new_file_df = read_each_file[::2]
             new_file_df = new_file_df.drop(new_file_df.index[::6])
             final_each_file = new_file_df.head(3000)
@@ -47,13 +47,14 @@ def frame_selection_avec(avec_input_path, avec_output_path):
             # new_file_df = new_file_df.drop(new_file_df.index[::5])
             final_each_file = new_file_df.head(3000)
             print(final_each_file.shape)
+        count += 1
         final_each_file.to_csv(actual_output_path, header=["frame", "timestamp", "pose_Rx", "pose_Ry", "pose_Rz"],
                                index=False)
 
 
 base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
 initial_path = base_path + "2_initial_pose_data/2_avec_initial/"
-outer_path = "./../../../../Desktop/Cross_dataset_generalisation/3_final_pose_data/3_avec_final/"
+outer_path = base_path + "3_final_pose_data/3_avec_final/"
 train_input_path = initial_path
 train_output_path = outer_path
 frame_selection_avec(train_input_path, train_output_path)

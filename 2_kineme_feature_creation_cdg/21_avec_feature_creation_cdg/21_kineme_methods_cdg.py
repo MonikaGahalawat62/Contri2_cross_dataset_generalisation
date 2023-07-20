@@ -21,7 +21,11 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, segment_lengt
         # get the name of video based on its index and save its entire data to a dataframe
         each_folder = each_video_values[0]
         each_video = each_video_values[1]
-        each_video_path = input_dir_path + each_folder + each_video + "cut_combined.csv"
+        print(each_folder)
+        if each_folder == "3_bdi_final/":
+            each_video_path = input_dir_path + each_folder + each_video + ".csv"
+        else:
+            each_video_path = input_dir_path + each_folder + each_video + "cut_combined.csv"
         print(each_video_path)
         video_dataframe = pd.read_csv(each_video_path)
         video_matrix = np.array(video_dataframe, dtype='float64')
@@ -119,7 +123,11 @@ def kineme_input_test(data_list, input_dir_path, output_dir_path, len_kineme_tra
         # get the name of video based on its index and save its entire data to a dataframe
         each_folder = each_video_values[0]
         each_video = each_video_values[1]
-        each_video_path = input_dir_path + each_folder + each_video + "cut_combined.csv"
+        print(each_folder)
+        if each_folder == "3_bdi_final/":
+            each_video_path = input_dir_path + each_folder + each_video + ".csv"
+        else:
+            each_video_path = input_dir_path + each_folder + each_video + "cut_combined.csv"
         print(each_video_path)
         video_dataframe = pd.read_csv(each_video_path)
         video_matrix = np.array(video_dataframe, dtype='float64')

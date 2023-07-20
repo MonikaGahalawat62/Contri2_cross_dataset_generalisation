@@ -4,16 +4,24 @@ from more_itertools import consecutive_groups
 
 
 def finding_errors(input_path, output_path, folder_name):
+    # error count lists contains the information of all error frames in all files
+    # error frames is a list that contains all error frames with their actual error valuesa nd the file name
     error_frames, error_count_list = [], []
+    # for each file, identify the error frames
     for each_file in os.listdir(input_path):
         each_file_df = pd.read_csv(input_path + each_file)
+        # error_frames_all identifies all erroneous frames
         error_frames_all = each_file_df[(each_file_df.pose_Rx > 0.79) | (each_file_df.pose_Rx < -0.79) | (
                 each_file_df.pose_Ry > 0.79) | (each_file_df.pose_Ry < -0.79) | (each_file_df.pose_Rz > 0.79) |
                                         (each_file_df.pose_Rz < -0.79)]
+        # total count fo error frames
         error_count = error_frames_all.shape[0]
+        # if this file has error frames
         if error_count >= 1:
             error_count_list.append([folder_name, each_file, error_count])
+            # convert error_frmaes_all to a list
             error_frames_list = error_frames_all.values.tolist()
+            # append the file name in each error frame to keep note of which file has error in the particular frames
             for index_val in range(0, error_count):
                 error_frames_list[index_val].append(each_file)
             error_frames.extend(error_frames_list)
@@ -25,6 +33,8 @@ def finding_errors(input_path, output_path, folder_name):
                                       index=False)
     pd.DataFrame(error_count_list).to_csv(output_path + folder_name + "_error_count_info.csv", header=count_columns,
                                           index=False)
+    # Based on the above information, we identify whether the number of frames is 30 or higher
+    # This information is used to check whether the frames need to be deleted or interpolated
     num_seq_error = 30
     interpolated_frames_list, deleted_frames_list = [], []
     count_columns = ["file_path", "file_name", "error_count"]
