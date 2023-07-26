@@ -4,11 +4,13 @@ import pandas as pd
 import numpy as np
 import importlib.util
 
+# method for implementation
 file_path = "./21_kineme_methods_cdg.py"
 spec = importlib.util.spec_from_file_location("module_name", file_path)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
+# basic parameters
 segment_length = 5
 segment_overlap = segment_length / 2
 frame_per_second = 10
@@ -19,12 +21,12 @@ angle_val_added = 180  # 180 has been added to all head pose values for better c
 
 
 # all input and output data paths
-base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
+base_path = "./../../../../Desktop/Contri_2/Cdg_files_try1/"
 initial_dir = base_path + "3_final_pose_data/"
 bdi_folder_path = base_path + "3_final_pose_data/3_bdi_final/"
 avec_folder_path = base_path + "3_final_pose_data/3_avec_final/"
 output_dir = base_path + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "/config1_bdi_csv/"
+             str(frame_per_second) + "_csv/configs1_bdi_csv/"
 bdi_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_control_files.csv", header=None))
 bdi_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_patient_files.csv", header=None))
 avec_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_control_files.csv", header=None))
