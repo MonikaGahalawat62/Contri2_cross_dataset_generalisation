@@ -25,10 +25,10 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
         num_frames = video_segment_dataframe['num'][index]
         # get the label name and divide the file_name to get actual file name
         if folder_name == "3_bdi_final/":
-            folder_name = "6_config1_bdi/"
+            folder_name = "6_config3_bdi/"
             actual_file_name = file_name + ".csv"
         else:
-            folder_name = "6_config1_avec/"
+            folder_name = "6_config3_avec/"
             actual_file_name = file_name + "cut_combined.csv"
         actual_file_path = folder_name + actual_file_name
         print(actual_file_path)
@@ -73,10 +73,10 @@ frame_per_second = 10
 # directory paths to the head pose angles
 initial_dir = "./../../../../Desktop/Contri_2/Cdg_files/"
 input_dir_path = initial_dir + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "/config1_bdi_csv/"
+             str(frame_per_second) + "/config3_bdi_avec_csv/"
 # path to the entire kineme csv files
 kineme_output_path = initial_dir + "5_entire_kinemes/entire_kineme_configs_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "_csv/entire_kineme_config1_bdi_csv/"
+             str(frame_per_second) + "_csv/entire_kineme_config3_bdi_avec_csv/"
 
 test_actual_head_pose_data = input_dir_path + "test_kineme_data_ts" + str(segment_length) + ".csv"
 
@@ -90,7 +90,7 @@ kineme_centre_value_path = kineme_output_path + "kineme_values_ts" + str(segment
 test_kineme_path = kineme_output_path + 'test_kinemes_ts' + str(segment_length) + '_' + str(nmf_rank) + 'nk' + str(
     num_kinemes) + '.csv'
 # path to the actual kineme value files
-output_path = initial_dir + "6_kineme_files/6_config1_bdi_files/"
+output_path = initial_dir + "6_kineme_files/6_config3_bdi_avec_files/"
 
 calculate_abs_diff_avec(test_video_segment_path, test_actual_head_pose_data, test_kineme_path, kineme_centre_value_path,
                         output_path, segment_length, nmf_rank, num_kinemes)
