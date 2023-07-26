@@ -18,13 +18,13 @@ def frame_selection_avec(avec_input_path, avec_output_path):
         if each_file_shape[0] < 3000:
             print("This file has less")
         # for more than 2 minutes
-        elif 3000 <= each_file_shape[0] < 5400:
+        elif 3000 <= each_file_shape[0] < 6000:
             print("for more than 2 mins")
             # print(read_each_file)
             final_each_file = read_each_file.head(3000)
             print(final_each_file.shape)
         # for more than 3 minutes
-        elif 5400 <= each_file_shape[0] < 7200:
+        elif 6000 <= each_file_shape[0] < 7200:
             print("for more than 3 mins")
             # print(read_each_file)
             new_file_df = read_each_file.drop(read_each_file.index[::3])
@@ -52,9 +52,19 @@ def frame_selection_avec(avec_input_path, avec_output_path):
                                index=False)
 
 
-base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
-initial_path = base_path + "2_initial_pose_data/2_avec_initial/"
-outer_path = base_path + "3_final_pose_data/3_avec_final/"
+base_path = "./../../../../Desktop/Contri_2/"
+initial_path = base_path + "Cdg_files/2_initial_pose_data/2_avec_initial/"
+outer_path = base_path + "Cdg_files_try1/3_final_pose_data/3_avec_final/"
 train_input_path = initial_path
 train_output_path = outer_path
 frame_selection_avec(train_input_path, train_output_path)
+
+# Check code
+for each_file_check in os.listdir(train_output_path):
+    print("Code correctness check")
+    # read file, get shape, and create a break if file shape is less than 30000
+    read_file = pd.read_csv(train_output_path + each_file_check)
+    each_file_shape = read_file.shape[0]
+    if each_file_shape < 3000:
+        print(each_file_check)
+

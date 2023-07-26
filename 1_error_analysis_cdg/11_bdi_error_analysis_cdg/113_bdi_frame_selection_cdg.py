@@ -34,7 +34,7 @@ def frame_selection_bdi(input_path, output_path):
             print("for more than 4 mins")
             # print(read_each_file)
             new_file_df = read_each_file[::2]
-            new_file_df = new_file_df.drop(new_file_df.index[::6])
+            # new_file_df = new_file_df.drop(new_file_df.index[::6])
             final_each_file = new_file_df.head(3000)
             print(final_each_file.shape)
         # teh code for extracting 3000 frames from files having 7500 frames or higher
@@ -49,9 +49,18 @@ def frame_selection_bdi(input_path, output_path):
                                index=False)
 
 
-base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
-initial_path = base_path + "2_initial_pose_data/2_bdi_initial/"
-outer_path = base_path + "3_final_pose_data/3_bdi_final/"
+base_path = "./../../../../Desktop/Contri_2/"
+initial_path = base_path + "Cdg_files/2_initial_pose_data/2_bdi_initial/"
+outer_path = base_path + "Cdg_files_try1/3_final_pose_data/3_bdi_final/"
 train_input_path = initial_path
 train_output_path = outer_path
 frame_selection_bdi(train_input_path, train_output_path)
+
+# Check code
+for each_file_check in os.listdir(train_output_path):
+    print("Code correctness check")
+    # read file, get shape, and create a break if file shape is less than 30000
+    read_file = pd.read_csv(train_output_path + each_file_check)
+    each_file_shape = read_file.shape[0]
+    if each_file_shape < 3000:
+        print(each_file_check)
