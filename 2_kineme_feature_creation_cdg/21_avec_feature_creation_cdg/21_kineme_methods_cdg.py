@@ -11,6 +11,7 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, segment_lengt
     train_video_index = []
 
     for each_video_index in range(0, len(data_list)):
+        # data_list is supposed to contain the video name and video label
         each_video_values = data_list[each_video_index]
         print(each_video_values)
         # intilise the parameters to count the number of segments
@@ -18,7 +19,7 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, segment_lengt
         # segment number is used to increment value after individual each segment
         segment_number = 0
 
-        # get the name of video based on its index and save its entire data to a dataframe
+        # get the name of video and its folder based on its index and save its entire data to a dataframe
         each_folder = each_video_values[0]
         each_video = each_video_values[1]
         print(each_folder)
