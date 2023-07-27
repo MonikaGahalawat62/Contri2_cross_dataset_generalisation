@@ -48,10 +48,10 @@ def log_reg_method(time_duration, save_path_var):
 
     # read features from defined files
     base_path = "./../../../../../Desktop/Contri_2/"
-    input_data_path = base_path + "Cdg_files/7_kineme_sum_angle_files/7_config3_bdi_avec_files/7_config3_bdi/"
-    label_file_con = base_path + "Cdg_files/7_kineme_sum_angle_files/bdi_control_files.csv"
-    label_file_pat = base_path + "Cdg_files/7_kineme_sum_angle_files/bdi_patient_files.csv"
-    output_save_path = base_path + 'Cdg_classification_results/Config3_bdi_LRb' + str(save_path_var) + \
+    input_data_path = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/7_config1_bdi_files/7_config1_bdi/"
+    label_file_con = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/bdi_control_files.csv"
+    label_file_pat = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/bdi_patient_files.csv"
+    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Config1_try1_bdi_LRb' + str(save_path_var) + \
                        '_results' + str(time_duration) + '.csv'
 
     # initialize data list to store all file names and their labels as a list
@@ -61,7 +61,7 @@ def log_reg_method(time_duration, save_path_var):
     entire_data_list = np.concatenate([all_files_con, all_files_pat])
 
     # read all files in the patients and controls folders and add them to the entire_data_list
-    random.shuffle(entire_data_list)
+    random.shuffle(list(entire_data_list))
     print(entire_data_list)
     # entire_data_list here contains all files in the dataset along with their labels of
     # depressed patients being 1 and controls being 0
@@ -75,7 +75,7 @@ def log_reg_method(time_duration, save_path_var):
     #     entire_label.append(int(entire_data[each_ind][1]))
     # Parameters for linear SVM model - all possible parameters defined
     # But the model will be defined within loop
-    c_param = [0.1, 0.01]
+    c_param = [1, 0.1, 0.01, 0.001, 0.0001]
     penalty_param = ['l2', 'none']
     # solver_param = ['newton-cg', 'lbfgs', 'liblinear', 'sag', 'saga']
     all_results_data = pd.DataFrame(
@@ -107,6 +107,7 @@ def log_reg_method(time_duration, save_path_var):
                 for index_val_train in range(0, len(train_entire_data)):
                     each_file_name = train_entire_data[index_val_train][0]
                     each_file_label = int(train_entire_data[index_val_train][1])
+                    # print(each_file_name, each_file_label)
                     # the data files and labels are being defined correctly
                     # next, read the train file and divide it into number of chunks
                     read_train_file = pd.read_csv(input_data_path + each_file_name + ".csv", header=None)
@@ -167,6 +168,7 @@ def log_reg_method(time_duration, save_path_var):
                 for test_index in range(0, len(test_entire_data)):
                     each_test_file = test_entire_data[test_index][0]
                     each_test_label = int(test_entire_data[test_index][1])
+                    # print(each_test_file, each_test_label)
                     read_test_file = pd.read_csv(input_data_path + each_test_file + ".csv", header=None)
                     total_test_file_duration = read_test_file.shape[1]
                     num_chunks_test_file = int(total_test_file_duration / chunk_kineme)
@@ -258,8 +260,7 @@ def log_reg_method(time_duration, save_path_var):
             print(c_val_param, gamma_val)
             print(" %f±%f, %f±%f, %f±%f, %f±%f, %f±%f, %f±%f" % (
                 train_acc_mean, train_acc_std, test_acc_mean, test_acc_std, weighted_f1_mean, weighted_f1_std,
-                macro_f1_mean,
-                macro_f1_std, precision_mean, precision_std, recall_mean, recall_std))
+                macro_f1_mean, macro_f1_std, precision_mean, precision_std, recall_mean, recall_std))
             print(confusion_mat_mean)
             all_results_data.loc[len(all_results_data)] = each_param_result
 
@@ -269,12 +270,12 @@ def log_reg_method(time_duration, save_path_var):
 
 iter_param = "1"
 
-# log_reg_method(15, iter_param)
-# log_reg_method(30, iter_param)
-# log_reg_method(45, iter_param)
+log_reg_method(15, iter_param)
+log_reg_method(30, iter_param)
+log_reg_method(45, iter_param)
 log_reg_method(60, iter_param)
 log_reg_method(75, iter_param)
 log_reg_method(90, iter_param)
-# log_reg_method(105, iter_param)
-# log_reg_method(120, iter_param)
-# log_reg_method(135, iter_param)
+log_reg_method(105, iter_param)
+log_reg_method(120, iter_param)
+log_reg_method(135, iter_param)

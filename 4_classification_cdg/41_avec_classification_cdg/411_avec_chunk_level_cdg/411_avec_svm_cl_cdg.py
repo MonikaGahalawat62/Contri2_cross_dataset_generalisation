@@ -17,7 +17,7 @@ from sklearn.model_selection import RepeatedKFold, RepeatedStratifiedKFold
 from sklearn.svm import SVC
 
 
-def svm_method(time_duration, save_path_var):
+def avec_svm_method(time_duration, save_path_var):
     num_files = 30
     segment_length = 5
     nmf_rank = 20
@@ -45,38 +45,30 @@ def svm_method(time_duration, save_path_var):
     random_s = 1101
 
     # read features from defined files
-    input_data_path = "./../../../../Desktop/Code_results_pycharm/RP3_error_code_diff_files/"
-    control_files = "Controls_sum_angle_" + str(num_files) + "ts" + str(segment_length) + "_" + str(
-        nmf_rank) + "nk" + str(num_kinemes) + "_files/"
-    patient_files = "Patients_sum_angle_" + str(num_files) + "ts" + str(segment_length) + "_" + str(
-        nmf_rank) + "nk" + str(num_kinemes) + "_files/"
-    output_save_path = './../../../../Desktop/Code_results_pycharm/Final_3b_results/SVMrsb' + \
-                       str(save_path_var) + '_results' + str(time_duration) + '.csv'
+    base_path = "./../../../../../Desktop/Contri_2/"
+    input_data_path = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/7_config1_bdi_files/7_config1_avec/"
+    avec_label_file_con = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/avec_control_files.csv"
+    avec_label_file_pat = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/avec_patient_files.csv"
+    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Avec_SVM_config1_try1' \
+                       + str(save_path_var) + '_results' + str(time_duration) + '.csv'
 
     # initialize data list to store all file names and their labels as a list
     entire_data_list = []
 
     # read all files in the patients and controls folders and add them to the entire_data_list
-    for each_file in os.listdir(input_data_path + patient_files):
-        # print(each_file)
-        # append the file name and 1 label for patients to entire_data_list
-        entire_data_list.append([patient_files + each_file, 1])
-    for each_file in os.listdir(input_data_path + control_files):
-        # print(each_file)
-        # append the file and 0 label for control to entire_data_list
-        entire_data_list.append([control_files + each_file, 0])
-    random.shuffle(
-        entire_data_list)  # entire_data_list here contains all files in the dataset along with their
+    entire_data_list = []
+    all_avec_files_con = np.array(pd.read_csv(avec_label_file_con, usecols=[1, 2], header=None))
+    all_avec_files_pat = np.array(pd.read_csv(avec_label_file_pat, usecols=[1, 2], header=None))
+    entire_data_list = np.concatenate([all_avec_files_con, all_avec_files_pat])
+    random.shuffle(list(entire_data_list))
+    # entire_data_list here contains all files in the dataset along with their
     # labels of depressed patients being 1 and controls being 0
     # print(entire_data_list)
 
     # define cross-validation parameters based on entire_data_list as X file
     n_of_fold = 10
     n_of_rep = 5
-    entire_data = np.array(entire_data_list)  # X is the entire list of files with labels
-    # entire_label = []
-    # for each_ind in range(0, len(entire_data)):
-    #     entire_label.append(int(entire_data[each_ind][1]))
+    entire_data = np.array(entire_data_list)
 
     # Parameters for linear SVM model - all possible parameters defined
     # But the model will be defined within loop
@@ -116,7 +108,7 @@ def svm_method(time_duration, save_path_var):
                         each_file_label = int(train_entire_data[index_val_train][1])
                         # the data files and labels are being defined correctly
                         # next, read the train file and divide it into number of chunks
-                        read_train_file = pd.read_csv(input_data_path + each_file_name, header=None)
+                        read_train_file = pd.read_csv(input_data_path + each_file_name + "cut_combined.csv", header=None)
                         total_train_file_duration = read_train_file.shape[1]
                         num_chunks_train_file = int(total_train_file_duration / chunk_kineme)
                         # print(num_chunks_train_file)
@@ -173,7 +165,7 @@ def svm_method(time_duration, save_path_var):
                     for test_index in range(0, len(test_entire_data)):
                         each_test_file = test_entire_data[test_index][0]
                         each_test_label = int(test_entire_data[test_index][1])
-                        read_test_file = pd.read_csv(input_data_path + each_test_file, header=None)
+                        read_test_file = pd.read_csv(input_data_path + each_test_file + "cut_combined.csv", header=None)
                         total_test_file_duration = read_test_file.shape[1]
                         num_chunks_test_file = int(total_test_file_duration / chunk_kineme)
                         # print(num_chunks_test_file)
@@ -277,13 +269,13 @@ def svm_method(time_duration, save_path_var):
 
 iter_param = "1"
 
-svm_method(15, iter_param)
-svm_method(30, iter_param)
-svm_method(45, iter_param)
-svm_method(60, iter_param)
-svm_method(75, iter_param)
-svm_method(90, iter_param)
-svm_method(105, iter_param)
-svm_method(120, iter_param)
-svm_method(135, iter_param)
+avec_svm_method(15, iter_param)
+avec_svm_method(30, iter_param)
+avec_svm_method(45, iter_param)
+avec_svm_method(60, iter_param)
+avec_svm_method(75, iter_param)
+avec_svm_method(90, iter_param)
+avec_svm_method(105, iter_param)
+avec_svm_method(120, iter_param)
+avec_svm_method(135, iter_param)
 

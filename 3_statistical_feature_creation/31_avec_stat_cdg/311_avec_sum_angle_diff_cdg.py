@@ -39,22 +39,32 @@ def calculate_sum_per_angle(file_name, input_file_path, output_file_path):
     print(each_file_dataframe.shape)
 
 
-base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
-input_dir_path = base_path + "6_kineme_files/6_config3_bdi_avec_files/"
-input_bdi_folder = input_dir_path + "6_config3_bdi/"
-input_avec_folder = input_dir_path + "6_config3_avec/"
-output_dir_path = base_path + "7_kineme_sum_angle_files/7_config3_bdi_avec_files/"
-output_bdi_folder = output_dir_path + "7_config3_bdi/"
-output_avec_folder = output_dir_path + "7_config3_avec/"
+base_path = "./../../../../Desktop/Contri_2/Cdg_files_try1/"
+input_dir_path = base_path + "6_kineme_files/6_config1_bdi_files/"
+input_bdi_folder = input_dir_path + "6_config1_bdi/"
+input_avec_folder = input_dir_path + "6_config1_avec/"
+output_dir_path = base_path + "7_kineme_sum_angle_files/7_config1_bdi_files/"
+output_bdi_folder = output_dir_path + "7_config1_bdi/"
+output_avec_folder = output_dir_path + "7_config1_avec/"
 
 
 # read each file from the input and save to output folder
-for each_train_file in os.listdir(input_bdi_folder):
-    calculate_sum_per_angle(each_train_file, input_bdi_folder, output_bdi_folder)
+# for each_train_file in os.listdir(input_bdi_folder):
+#     calculate_sum_per_angle(each_train_file, input_bdi_folder, output_bdi_folder)
+#
+# for each_test_file in os.listdir(input_avec_folder):
+#     calculate_sum_per_angle(each_test_file, input_avec_folder, output_avec_folder)
 
-for each_test_file in os.listdir(input_avec_folder):
-    calculate_sum_per_angle(each_test_file, input_avec_folder, output_avec_folder)
+# Checking for correctness of file shapes
+for each_train_file in os.listdir(output_bdi_folder):
+    print("Correctness check")
+    file_shape = pd.read_csv(output_bdi_folder + each_train_file, header=None).shape
+    print(each_train_file, file_shape)
 
+for each_test_file in os.listdir(output_avec_folder):
+    print("Correctness check")
+    file_shape = pd.read_csv(output_avec_folder + each_test_file, header=None).shape
+    print(each_test_file, file_shape)
 
 
 
