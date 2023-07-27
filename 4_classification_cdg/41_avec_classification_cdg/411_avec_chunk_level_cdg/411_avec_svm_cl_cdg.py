@@ -46,15 +46,17 @@ def avec_svm_method(time_duration, save_path_var):
     random_s = 1101
 
     # read features from defined files
-    # config_specific = "config2_avec"
+    config_value = 3
+    config_specific = "config" + str(config_value) + "_bdi_avec"
     base_path = "./../../../../../Desktop/Contri_2/"
     base_input_path = base_path + "Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
                       str(frame_per_second) + "/"
-    input_data_path = base_input_path + "7_kineme_sum_angle_files/7_config2_avec_files/7_config2_avec/"
+    input_data_path = base_input_path + "7_kineme_sum_angle_files/7_" + config_specific + "_files/7_config" \
+                      + str(config_value) + "_avec/"
     avec_label_file_con = base_input_path + "7_kineme_sum_angle_files/avec_control_files.csv"
     avec_label_file_pat = base_input_path + "7_kineme_sum_angle_files/avec_patient_files.csv"
-    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Config2/Avec_SVM_try1' \
-                       + str(save_path_var) + '_results' + str(time_duration) + '.csv'
+    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Config' + str(config_value) + \
+                       '/Avec_SVM_try1' + str(save_path_var) + '_results' + str(time_duration) + '.csv'
 
     # initialize data list to store all file names and their labels as a list
     all_avec_files_con = np.array(pd.read_csv(avec_label_file_con, usecols=[1, 2], header=None))
