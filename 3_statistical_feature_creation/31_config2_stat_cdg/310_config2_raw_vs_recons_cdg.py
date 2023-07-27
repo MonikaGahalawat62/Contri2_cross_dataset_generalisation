@@ -24,8 +24,14 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
         file_name = video_segment_dataframe['file_name'][index]
         num_frames = video_segment_dataframe['num'][index]
         # get the label name and divide the file_name to get actual file name
-        actual_file_name = file_name + "cut_combined.csv"
+        if folder_name == "3_bdi_final/":
+            folder_name = "6_config2_bdi/"
+            actual_file_name = file_name + ".csv"
+        else:
+            folder_name = "6_config2_avec/"
+            actual_file_name = file_name + "cut_combined.csv"
         actual_file_path = folder_name + actual_file_name
+        print(actual_file_path)
         # set end_frame to the end of first file frames
         end_frame = end_frame + num_frames
         # if the file name contains Con as control then save into the control files
@@ -45,6 +51,7 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
             reconstructed_head_pose = actual_kinemes_centre[actual_kineme - 1]
             # start frame is added in the below value because the column name stays the same even if the values
             # are extracted from the original dataframe to a new dataframe
+            # each_kineme basically represents the kineme index - loop iterator
             actual_head_pose = extracted_head_pose_angles[each_kineme + start_frame]
             difference_head_pose = (reconstructed_head_pose - actual_head_pose)
             # print(len(difference_head_pose))
@@ -59,15 +66,19 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
 
 
 # parameters
-segment_length = 2
+segment_length = 5
 nmf_rank = 20
 num_kinemes = 16
+frame_per_second = 10
 
 # directory paths to the head pose angles
-initial_dir = "./../../../../Desktop/AVEC2013/avec_4class/"
-input_dir_path = initial_dir + "3_kineme_input_features/all_head_pose_ts" + str(segment_length) + "_csv/"
+initial_dir = "./../../../../Desktop/Contri_2/Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
+             str(frame_per_second) + "/"
+input_dir_path = initial_dir + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
+             str(frame_per_second) + "_csv/configs2_avec_csv/"
 # path to the entire kineme csv files
-kineme_output_path = initial_dir + "4_entire_kinemes/entire_kinemes_ts" + str(segment_length) + "_csv/"
+kineme_output_path = initial_dir + "5_entire_kinemes/entire_kineme_configs_seg" + str(segment_length) + "_fps" + \
+             str(frame_per_second) + "_csv/entire_kineme_config2_avec_csv/"
 
 test_actual_head_pose_data = input_dir_path + "test_kineme_data_ts" + str(segment_length) + ".csv"
 
@@ -81,8 +92,7 @@ kineme_centre_value_path = kineme_output_path + "kineme_values_ts" + str(segment
 test_kineme_path = kineme_output_path + 'test_kinemes_ts' + str(segment_length) + '_' + str(nmf_rank) + 'nk' + str(
     num_kinemes) + '.csv'
 # path to the actual kineme value files
-output_dir_path = "./../../../../Desktop/Code_results_pycharm/"
-output_path = output_dir_path + "avec_4class/avec_error_code_files/"
+output_path = initial_dir + "6_kineme_files/6_config2_avec_files/"
 
 calculate_abs_diff_avec(test_video_segment_path, test_actual_head_pose_data, test_kineme_path, kineme_centre_value_path,
                         output_path, segment_length, nmf_rank, num_kinemes)
