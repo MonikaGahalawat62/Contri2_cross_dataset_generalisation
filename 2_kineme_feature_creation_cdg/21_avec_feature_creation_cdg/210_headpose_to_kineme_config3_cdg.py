@@ -19,17 +19,19 @@ angle_val_added = 180  # 180 has been added to all head pose values for better c
 
 
 # all input and output data paths
-base_path = "./../../../../Desktop/Contri_2/Cdg_files/"
+base_path = "./../../../../Desktop/Contri_2/Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
+             str(frame_per_second) + "/"
 initial_dir = base_path + "3_final_pose_data/"
 bdi_folder_path = base_path + "3_final_pose_data/3_bdi_final/"
 avec_folder_path = base_path + "3_final_pose_data/3_avec_final/"
-output_dir = base_path + "4_kineme_input_features/onfigs_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "/config3_bdi_avec_csv/c"
+output_dir = base_path + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
+             str(frame_per_second) + "_csv/configs3_bdi_avec_csv/"
 bdi_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_control_files.csv", header=None))
 bdi_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_patient_files.csv", header=None))
 avec_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_control_files.csv", header=None))
 avec_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_patient_files.csv", header=None))
 
+# Implementation of finding kinemes based on healthy control and minimally depressed people from both datasets
 kineme_train_list = np.concatenate([bdi_con_files, avec_con_files])
 kineme_test_list = np.concatenate([bdi_pat_files, avec_pat_files])
 # print(kineme_train_list)

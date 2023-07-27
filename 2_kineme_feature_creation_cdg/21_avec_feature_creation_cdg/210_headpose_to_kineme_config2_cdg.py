@@ -19,6 +19,7 @@ angle_val_added = 180  # 180 has been added to all head pose values for better c
 
 
 # all input and output data paths
+new_path = "./../../../../Desktop/Contri_2/Cdg_files_try1_seg5_fps10"
 base_path = "./../../../../Desktop/Contri_2/Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
              str(frame_per_second) + "/"
 initial_dir = base_path + "3_final_pose_data/"
