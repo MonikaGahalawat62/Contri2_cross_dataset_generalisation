@@ -22,6 +22,7 @@ def log_reg_avec_method(time_duration, save_path_var):
     segment_length = 5
     nmf_rank = 20
     num_kinemes = 16
+    frame_per_second = 10
     top_k = 5
     features_cons = 24
     if time_duration == 15 and segment_length == 5:
@@ -48,10 +49,12 @@ def log_reg_avec_method(time_duration, save_path_var):
 
     # read features from defined files
     base_path = "./../../../../../Desktop/Contri_2/"
-    input_data_path = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/7_config1_bdi_files/7_config1_avec/"
-    avec_label_file_con = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/avec_control_files.csv"
-    avec_label_file_pat = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/avec_patient_files.csv"
-    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Config1_try1_avec_LRb' \
+    base_input_path = base_path + "Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
+                      str(frame_per_second) + "/"
+    input_data_path = base_input_path + "7_kineme_sum_angle_files/7_config2_avec_files/7_config2_avec/"
+    avec_label_file_con = base_input_path + "7_kineme_sum_angle_files/avec_control_files.csv"
+    avec_label_file_pat = base_input_path + "7_kineme_sum_angle_files/avec_patient_files.csv"
+    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Config2/try1_avec_LRb' \
                        + str(save_path_var) + '_results' + str(time_duration) + '.csv'
 
     # initialize data list to store all file names and their labels as a list
@@ -269,13 +272,13 @@ def log_reg_avec_method(time_duration, save_path_var):
 
 
 iter_param = "1"
-
-log_reg_avec_method(15, iter_param)
-log_reg_avec_method(30, iter_param)
-log_reg_avec_method(45, iter_param)
+#
+# log_reg_avec_method(15, iter_param)
+# log_reg_avec_method(30, iter_param)
+# log_reg_avec_method(45, iter_param)
 log_reg_avec_method(60, iter_param)
 log_reg_avec_method(75, iter_param)
 log_reg_avec_method(90, iter_param)
-log_reg_avec_method(105, iter_param)
-log_reg_avec_method(120, iter_param)
-log_reg_avec_method(135, iter_param)
+# log_reg_avec_method(105, iter_param)
+# log_reg_avec_method(120, iter_param)
+# log_reg_avec_method(135, iter_param)

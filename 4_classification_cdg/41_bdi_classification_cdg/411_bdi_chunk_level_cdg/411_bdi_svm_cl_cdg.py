@@ -24,6 +24,7 @@ def svm_method(time_duration, save_path_var):
     num_kinemes = 16
     top_k = 5
     features_cons = 24
+    frame_per_second = 10
     if time_duration == 15 and segment_length == 5:
         chunk_kineme = 5
     elif time_duration == 30 and segment_length == 5:
@@ -46,15 +47,15 @@ def svm_method(time_duration, save_path_var):
 
     # read features from defined files
     base_path = "./../../../../../Desktop/Contri_2/"
-    input_data_path = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/7_config1_bdi_files/7_config1_bdi/"
-    label_file_con = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/bdi_control_files.csv"
-    label_file_pat = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/bdi_patient_files.csv"
-    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Bdi_SVM_config1_try1' + \
-                       str(save_path_var) + \
-                       '_results' + str(time_duration) + '.csv'
+    base_input_path = base_path + "Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
+                      str(frame_per_second) + "/"
+    input_data_path = base_input_path + "7_kineme_sum_angle_files/7_config2_avec_files/7_config2_bdi/"
+    label_file_con = base_input_path + "7_kineme_sum_angle_files/bdi_control_files.csv"
+    label_file_pat = base_input_path + "7_kineme_sum_angle_files/bdi_patient_files.csv"
+    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Config2/Bdi_SVM_try1' + \
+                       str(save_path_var) + '_results' + str(time_duration) + '.csv'
 
     # initialize data list to store all file names and their labels as a list
-    entire_data_list = []
     all_files_con = np.array(pd.read_csv(label_file_con, usecols=[1, 2], header=None))
     all_files_pat = np.array(pd.read_csv(label_file_pat, usecols=[1, 2], header=None))
     entire_data_list = np.concatenate([all_files_con, all_files_pat])
@@ -273,12 +274,12 @@ def svm_method(time_duration, save_path_var):
 
 iter_param = "1"
 
-svm_method(15, iter_param)
-svm_method(30, iter_param)
-svm_method(45, iter_param)
+# svm_method(15, iter_param)
+# svm_method(30, iter_param)
+# svm_method(45, iter_param)
 svm_method(60, iter_param)
 svm_method(75, iter_param)
 svm_method(90, iter_param)
-svm_method(105, iter_param)
-svm_method(120, iter_param)
-svm_method(135, iter_param)
+# svm_method(105, iter_param)
+# svm_method(120, iter_param)
+# svm_method(135, iter_param)

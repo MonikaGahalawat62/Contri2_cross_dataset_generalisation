@@ -23,6 +23,7 @@ def avec_svm_method(time_duration, save_path_var):
     nmf_rank = 20
     num_kinemes = 16
     top_k = 5
+    frame_per_second = 10
     features_cons = 24
     if time_duration == 15 and segment_length == 5:
         chunk_kineme = 5
@@ -45,18 +46,17 @@ def avec_svm_method(time_duration, save_path_var):
     random_s = 1101
 
     # read features from defined files
+    # config_specific = "config2_avec"
     base_path = "./../../../../../Desktop/Contri_2/"
-    input_data_path = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/7_config1_bdi_files/7_config1_avec/"
-    avec_label_file_con = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/avec_control_files.csv"
-    avec_label_file_pat = base_path + "Cdg_files_try1/7_kineme_sum_angle_files/avec_patient_files.csv"
-    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Avec_SVM_config1_try1' \
+    base_input_path = base_path + "Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
+                      str(frame_per_second) + "/"
+    input_data_path = base_input_path + "7_kineme_sum_angle_files/7_config2_avec_files/7_config2_avec/"
+    avec_label_file_con = base_input_path + "7_kineme_sum_angle_files/avec_control_files.csv"
+    avec_label_file_pat = base_input_path + "7_kineme_sum_angle_files/avec_patient_files.csv"
+    output_save_path = base_path + 'Cdg_classification_results/Configs_try1/Config2/Avec_SVM_try1' \
                        + str(save_path_var) + '_results' + str(time_duration) + '.csv'
 
     # initialize data list to store all file names and their labels as a list
-    entire_data_list = []
-
-    # read all files in the patients and controls folders and add them to the entire_data_list
-    entire_data_list = []
     all_avec_files_con = np.array(pd.read_csv(avec_label_file_con, usecols=[1, 2], header=None))
     all_avec_files_pat = np.array(pd.read_csv(avec_label_file_pat, usecols=[1, 2], header=None))
     entire_data_list = np.concatenate([all_avec_files_con, all_avec_files_pat])
@@ -108,7 +108,8 @@ def avec_svm_method(time_duration, save_path_var):
                         each_file_label = int(train_entire_data[index_val_train][1])
                         # the data files and labels are being defined correctly
                         # next, read the train file and divide it into number of chunks
-                        read_train_file = pd.read_csv(input_data_path + each_file_name + "cut_combined.csv", header=None)
+                        read_train_file = pd.read_csv(input_data_path + each_file_name + "cut_combined.csv",
+                                                      header=None)
                         total_train_file_duration = read_train_file.shape[1]
                         num_chunks_train_file = int(total_train_file_duration / chunk_kineme)
                         # print(num_chunks_train_file)
@@ -269,13 +270,12 @@ def avec_svm_method(time_duration, save_path_var):
 
 iter_param = "1"
 
-avec_svm_method(15, iter_param)
-avec_svm_method(30, iter_param)
-avec_svm_method(45, iter_param)
+# avec_svm_method(15, iter_param)
+# avec_svm_method(30, iter_param)
+# avec_svm_method(45, iter_param)
 avec_svm_method(60, iter_param)
 avec_svm_method(75, iter_param)
 avec_svm_method(90, iter_param)
-avec_svm_method(105, iter_param)
-avec_svm_method(120, iter_param)
-avec_svm_method(135, iter_param)
-
+# avec_svm_method(105, iter_param)
+# avec_svm_method(120, iter_param)
+# avec_svm_method(135, iter_param)
