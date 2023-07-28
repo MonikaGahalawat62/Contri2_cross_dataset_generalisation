@@ -48,8 +48,8 @@ def log_reg_method(time_duration, save_path_var):
     random_s = 1101
 
     # read features from defined files
-    config_value = 3
-    config_specific = "config" + str(config_value) + "_bdi_avec"
+    config_value = 1
+    config_specific = "config" + str(config_value) + "_bdi"
     base_path = "./../../../../../Desktop/Contri_2/"
     base_input_path = base_path + "Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
                       str(frame_per_second) + "/"
@@ -67,8 +67,8 @@ def log_reg_method(time_duration, save_path_var):
     entire_data_list = np.concatenate([all_files_con, all_files_pat])
 
     # read all files in the patients and controls folders and add them to the entire_data_list
-    random.shuffle(list(entire_data_list))
-    print(entire_data_list)
+    # random.shuffle(list(entire_data_list))
+    # print(entire_data_list)
     # entire_data_list here contains all files in the dataset along with their labels of
     # depressed patients being 1 and controls being 0
     # print(entire_data_list)
@@ -76,6 +76,7 @@ def log_reg_method(time_duration, save_path_var):
     n_of_fold = 10
     n_of_rep = 5
     entire_data = np.array(entire_data_list)  # X is the entire list of files with labels
+    # print(entire_data)
     # entire_label = []
     # for each_ind in range(0, len(entire_data)):
     #     entire_label.append(int(entire_data[each_ind][1]))
@@ -103,10 +104,19 @@ def log_reg_method(time_duration, save_path_var):
             # rkf = RepeatedStratifiedKFold(n_splits=n_of_fold, n_repeats=n_of_rep, random_state=random_s)
             # start the train, test loop for all folds
             for train_idx, test_idx in rkf.split(entire_data):
+                print("folds")
                 # Here we are dividing the entire data into folds, I'll divide it into atual data and labels separately
                 # for both train and test sets to ensure that there is no overlap at any stage
                 train_entire_data, test_entire_data = entire_data[train_idx], entire_data[test_idx]
-
+                # print(train_entire_data)
+                # print("test data")
+                # print(test_entire_data)
+                # random.shuffle(train_entire_data)
+                # random.shuffle(test_entire_data)
+                # print("After shuffle data")
+                # print(train_entire_data)
+                # print("test data")
+                # print(test_entire_data)
                 # creating the separate data chunks and labels
                 X_train, X_test, y_train, y_test = [], [], [], []
                 # loop to traverse over all files in the training data
@@ -274,7 +284,7 @@ def log_reg_method(time_duration, save_path_var):
     print(all_results_data)
 
 
-iter_param = "1"
+iter_param = "5"
 
 # log_reg_method(15, iter_param)
 # log_reg_method(30, iter_param)

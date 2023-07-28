@@ -46,8 +46,8 @@ def svm_method(time_duration, save_path_var):
     random_s = 1101
 
     # read features from defined files
-    config_value = 3
-    config_specific = "config" + str(config_value) + "_bdi_avec"
+    config_value = 1
+    config_specific = "config" + str(config_value) + "_bdi"
     base_path = "./../../../../../Desktop/Contri_2/"
     base_input_path = base_path + "Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
                       str(frame_per_second) + "/"
@@ -64,8 +64,8 @@ def svm_method(time_duration, save_path_var):
     entire_data_list = np.concatenate([all_files_con, all_files_pat])
 
     # read all files in the patients and controls folders and add them to the entire_data_list
-    random.shuffle(list(entire_data_list))
-    print(entire_data_list)
+    # random.shuffle(list(entire_data_list))
+    # print(entire_data_list)
     # entire_data_list here contains all files in the dataset along with their
     # labels of depressed patients being 1 and controls being 0
     # print(entire_data_list)
