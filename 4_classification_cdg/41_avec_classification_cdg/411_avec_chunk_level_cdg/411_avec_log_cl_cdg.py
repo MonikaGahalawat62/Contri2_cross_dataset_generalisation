@@ -61,10 +61,10 @@ def log_reg_avec_method(time_duration, save_path_var):
                        '/Avec_LR_try1' + str(save_path_var) + '_results' + str(time_duration) + '.csv'
 
     # initialize data list to store all file names and their labels as a list
-    all_avec_files_con = np.array(pd.read_csv(avec_label_file_con, usecols=[1, 2], header=None))
-    all_avec_files_pat = np.array(pd.read_csv(avec_label_file_pat, usecols=[1, 2], header=None))
-    entire_data_list = np.concatenate([all_avec_files_con, all_avec_files_pat])
-    random.shuffle(list(entire_data_list))
+    all_avec_files_con = pd.read_csv(avec_label_file_con, usecols=[1, 2], header=None).values.tolist()
+    all_avec_files_pat = pd.read_csv(avec_label_file_pat, usecols=[1, 2], header=None).values.tolist()
+    entire_data_list = all_avec_files_pat + all_avec_files_con
+    random.shuffle(entire_data_list)
     # entire_data_list here contains all files in the dataset along with their labels of
     # depressed patients being 1 and controls being 0
     # print(entire_data_list)
@@ -270,7 +270,7 @@ def log_reg_avec_method(time_duration, save_path_var):
     print(all_results_data)
 
 
-iter_param = "1"
+iter_param = "2"
 #
 # log_reg_avec_method(15, iter_param)
 # log_reg_avec_method(30, iter_param)
