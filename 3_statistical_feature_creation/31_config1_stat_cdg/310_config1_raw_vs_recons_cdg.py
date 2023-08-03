@@ -3,7 +3,7 @@ import pandas as pd
 
 
 def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actual_kineme_path,
-                            actual_kineme_centre_path, output_path, segment_length, nmf_rank, num_kinemes):
+                            actual_kineme_centre_path, output_pt, segment_len, code_turn, fps):
     print("function")
     # read the segments file and save as a dataframe
     video_segment_dataframe = pd.read_csv(video_segment_path, header=None, names=['folder_name', 'file_name', 'num'])
@@ -25,10 +25,10 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
         num_frames = video_segment_dataframe['num'][index]
         # get the label name and divide the file_name to get actual file name
         if folder_name == "3_bdi_final/":
-            folder_name = "6_config1_bdi/"
+            folder_name = f"6_config1_bdi_{code_try}_{segment_length}_{frame_per_second}/"
             actual_file_name = file_name + ".csv"
         else:
-            folder_name = "6_config1_avec/"
+            folder_name = f"6_config1_avec_{code_try}_{segment_length}_{frame_per_second}/"
             actual_file_name = file_name + "cut_combined.csv"
         actual_file_path = folder_name + actual_file_name
         print(actual_file_path)
@@ -36,7 +36,7 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
         end_frame = end_frame + num_frames
         # if the file name contains Con as control then save into the control files
         file_diff_mat = []
-        output_save_path = output_path + actual_file_path
+        output_save_path = output_pt + actual_file_path
         print(output_save_path)
         # print("-----------Control file-------")
         print(folder_name, file_name, num_frames)
@@ -66,18 +66,26 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
 
 
 # parameters
+code_try = 2
 segment_length = 5
+segment_overlap = segment_length / 2
+frame_per_second = 10
 nmf_rank = 20
 num_kinemes = 16
-frame_per_second = 10
+config = "1_bdi"
 
 # directory paths to the head pose angles
-initial_dir = "./../../../../Desktop/Contri_2/Cdg_files_try1/"
-input_dir_path = initial_dir + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "_csv/configs1_bdi_csv/"
+initial_dir = f"./../../../../Desktop/Contri_2/Cdg_files_try{code_try}_seg{segment_length}_fps{frame_per_second}/"
+input_dir_path = f"{initial_dir}/4_kineme_input_features_{code_try}_{segment_length}_{frame_per_second}/" \
+                 f"configs_try{code_try}_seg{segment_length}_fps{frame_per_second}_csv/configs{config}_csv_" \
+                 f"{code_try}_{segment_length}_{frame_per_second}/"
 # path to the entire kineme csv files
-kineme_output_path = initial_dir + "5_entire_kinemes/entire_kineme_configs_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "_csv/entire_kineme_config1_bdi_csv/"
+kineme_output_path = f"{initial_dir}/5_entire_kinemes_{code_try}_{segment_length}_{frame_per_second}/" \
+                     f"entire_kineme_configs_try{code_try}_seg{segment_length}_fps{frame_per_second}_csv/" \
+                     f"ek_configs{config}_csv_{code_try}_{segment_length}_{frame_per_second}/"
+# path to the actual kineme value files - files saved after calculating raw vs reconstructed vector
+output_path = f"{initial_dir}/6_kineme_files_{code_try}_{segment_length}_{frame_per_second}/" \
+                     f"6_config{config}_files_{code_try}_{segment_length}_{frame_per_second}/"
 
 test_actual_head_pose_data = input_dir_path + "test_kineme_data_ts" + str(segment_length) + ".csv"
 
@@ -90,11 +98,10 @@ kineme_centre_value_path = kineme_output_path + "kineme_values_ts" + str(segment
 # path to test data files
 test_kineme_path = kineme_output_path + 'test_kinemes_ts' + str(segment_length) + '_' + str(nmf_rank) + 'nk' + str(
     num_kinemes) + '.csv'
-# path to the actual kineme value files
-output_path = initial_dir + "6_kineme_files/6_config1_bdi_files/"
+
 
 calculate_abs_diff_avec(test_video_segment_path, test_actual_head_pose_data, test_kineme_path, kineme_centre_value_path,
-                        output_path, segment_length, nmf_rank, num_kinemes)
+                        output_path, segment_length, code_try, frame_per_second)
 
 train_actual_head_pose_data = input_dir_path + "train_kineme_data_ts" + str(segment_length) + ".csv"
 
@@ -106,5 +113,5 @@ train_kineme_path = kineme_output_path + 'train_kinemes_ts' + str(segment_length
     num_kinemes) + '.csv'
 
 calculate_abs_diff_avec(train_video_segment_path, train_actual_head_pose_data, train_kineme_path,
-                        kineme_centre_value_path, output_path, segment_length, nmf_rank, num_kinemes)
+                        kineme_centre_value_path, output_path, segment_length, code_try, frame_per_second)
 

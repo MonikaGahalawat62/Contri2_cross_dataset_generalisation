@@ -28,7 +28,7 @@ bdi_folder_path = f"{initial_dir}3_bdi_final_{code_try}_{segment_length}_{frame_
 avec_folder_path = f"{initial_dir}3_avec_final_{code_try}_{segment_length}_{frame_per_second}/"
 output_dir = f"{base_path}/4_kineme_input_features_{code_try}_{segment_length}_{frame_per_second}/" \
              f"/configs_try{code_try}_seg{segment_length}_fps{frame_per_second}_csv/" \
-             f"configs1_bdi_csv_{code_try}_{segment_length}_{frame_per_second}"
+             f"configs1_bdi_csv_{code_try}_{segment_length}_{frame_per_second}/"
 bdi_con_files = np.array(pd.read_csv(initial_dir + "/bdi_control_files.csv", header=None))
 bdi_pat_files = np.array(pd.read_csv(initial_dir + "/bdi_patient_files.csv", header=None))
 avec_con_files = np.array(pd.read_csv(initial_dir + "/avec_control_files.csv", header=None))
