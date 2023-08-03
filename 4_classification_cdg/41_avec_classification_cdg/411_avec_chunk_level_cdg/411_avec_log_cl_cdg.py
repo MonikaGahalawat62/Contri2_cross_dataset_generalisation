@@ -103,7 +103,9 @@ def log_reg_avec_method(time_duration, save_path_var):
                 # Here we are dividing the entire data into folds, I'll divide it into atual data and labels separately
                 # for both train and test sets to ensure that there is no overlap at any stage
                 train_entire_data, test_entire_data = entire_data[train_idx], entire_data[test_idx]
-
+                print(train_entire_data)
+                print("Test data")
+                print(test_entire_data)
                 # creating the separate data chunks and labels
                 X_train, X_test, y_train, y_test = [], [], [], []
                 # loop to traverse over all files in the training data
