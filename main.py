@@ -1,9 +1,9 @@
 # This is a sample Python script.
 import os
 
-code_try = 2
+code_try = 3
 segment_length = 5
-frame_per_second = 10
+frame_per_second = 20
 initial_path = "./../../Desktop/Contri_2/"
 print(os.listdir(initial_path))
 # main directory

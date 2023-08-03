@@ -18,10 +18,10 @@ from sklearn.model_selection import RepeatedKFold, RepeatedStratifiedKFold
 
 
 def log_reg_method(time_duration, save_path_var):
-    code_try = 2
+    code_try = 3
     segment_length = 5
     segment_overlap = segment_length / 2
-    frame_per_second = 10
+    frame_per_second = 20
     nmf_rank = 20
     num_kinemes = 16
     config = "1_bdi"
