@@ -79,11 +79,37 @@ def frame_select_10fps(input_path, output_path):
                                index=False)
 
 
+def frame_select_20fps(input_path, output_path):
+    # Code to select 10fps from each video considering the entire video duration (no consideration of 3k frames)
+    list_files = os.listdir(input_path)
+    for each_file in list_files:
+        print(each_file)
+        actual_file_path = input_path + each_file
+        actual_output_path = output_path + each_file
+        read_each_file = pd.read_csv(actual_file_path)
+        each_file_shape = read_each_file.shape
+        # final_each_file = pd.DataFrame()
+        # print(each_file_shape)
+        if each_file_shape[0] < 3000:
+            print("This file has less")
+            break
+        # for more than 2 minutes
+        else:
+            # pick every alternate frame from the file
+            new_file_df = read_each_file
+            # so from 25fps, nearly 12/13 are selected for each second
+            # then from these 12 frames, drop every 5th frame
+            final_each_file = new_file_df.drop(new_file_df.index[::5])
+            print(final_each_file.shape)
+        final_each_file.to_csv(actual_output_path, header=["frame", "timestamp", "pose_Rx", "pose_Ry", "pose_Rz"],
+                               index=False)
+
+
 # basic parameters
-code_try = 2
+code_try = 3
 segment_length = 5
 segment_overlap = segment_length / 2
-frame_per_second = 10
+frame_per_second = 20
 base_path = "./../../../../Desktop/Contri_2/"
 initial_path = base_path + "Cdg_files/2_initial_pose_data/2_bdi_initial/"
 outer_path = f"{base_path}Cdg_files_try{code_try}_seg{segment_length}_fps{frame_per_second}/" \
@@ -92,7 +118,7 @@ outer_path = f"{base_path}Cdg_files_try{code_try}_seg{segment_length}_fps{frame_
 train_input_path = initial_path
 train_output_path = outer_path
 print(train_output_path)
-frame_select_10fps(train_input_path, train_output_path)
+frame_select_20fps(train_input_path, train_output_path)
 
 # Check code
 for each_file_check in os.listdir(train_output_path):
