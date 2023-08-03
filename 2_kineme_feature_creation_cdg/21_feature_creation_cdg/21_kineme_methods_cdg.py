@@ -3,7 +3,8 @@ import numpy as np
 import pandas as pd
 
 
-def kineme_input_train(data_list, input_dir_path, output_dir_path, segment_length, segment_overlap, frame_per_second):
+def kineme_input_train(data_list, input_dir_path, output_dir_path, code_try, segment_length, segment_overlap,
+                       frame_per_second):
     train_kineme_matrix = []
     train_time_series = []
     train_label = []
@@ -14,7 +15,7 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, segment_lengt
         # data_list is supposed to contain the video name and video label
         each_video_values = data_list[each_video_index]
         print(each_video_values)
-        # intilise the parameters to count the number of segments
+        # initialise the parameters to count the number of segments
         count_segments = 0
         # segment number is used to increment value after individual each segment
         segment_number = 0
@@ -24,9 +25,11 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, segment_lengt
         each_video = each_video_values[1]
         print(each_folder)
         if each_folder == "3_bdi_final/":
-            each_video_path = input_dir_path + each_folder + each_video + ".csv"
+            folder_name = f"3_bdi_final_{code_try}_{segment_length}_{frame_per_second}/"
+            each_video_path = input_dir_path + folder_name + each_video + ".csv"
         else:
-            each_video_path = input_dir_path + each_folder + each_video + "cut_combined.csv"
+            folder_name = f"3_avec_final_{code_try}_{segment_length}_{frame_per_second}/"
+            each_video_path = input_dir_path + folder_name + each_video + "cut_combined.csv"
         print(each_video_path)
         video_dataframe = pd.read_csv(each_video_path)
         video_matrix = np.array(video_dataframe, dtype='float64')
@@ -106,8 +109,8 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, segment_lengt
                             header=False)
 
 
-def kineme_input_test(data_list, input_dir_path, output_dir_path, len_kineme_train, segment_length, segment_overlap,
-                      frame_per_second):
+def kineme_input_test(data_list, input_dir_path, output_dir_path, len_kineme_train, code_try, segment_length,
+                      segment_overlap, frame_per_second):
     test_kineme_matrix = []
     test_time_series = []
     test_label = []
@@ -126,9 +129,11 @@ def kineme_input_test(data_list, input_dir_path, output_dir_path, len_kineme_tra
         each_video = each_video_values[1]
         print(each_folder)
         if each_folder == "3_bdi_final/":
-            each_video_path = input_dir_path + each_folder + each_video + ".csv"
+            folder_name = f"3_bdi_final_{code_try}_{segment_length}_{frame_per_second}/"
+            each_video_path = input_dir_path + folder_name + each_video + ".csv"
         else:
-            each_video_path = input_dir_path + each_folder + each_video + "cut_combined.csv"
+            folder_name = f"3_avec_final_{code_try}_{segment_length}_{frame_per_second}/"
+            each_video_path = input_dir_path + folder_name + each_video + "cut_combined.csv"
         print(each_video_path)
         video_dataframe = pd.read_csv(each_video_path)
         video_matrix = np.array(video_dataframe, dtype='float64')
