@@ -6,16 +6,6 @@ import numpy as np
 import pandas as pd
 import os
 
-# parameters
-num_files = 30
-code_try = 2
-segment_length = 5
-segment_overlap = segment_length / 2
-frame_per_second = 10
-nmf_rank = 20
-num_kinemes = 16
-config = "1_bdi"
-
 
 def calculate_sum_per_angle(file_name, input_file_path, output_file_path):
     each_file_dataframe = pd.read_csv(input_file_path + file_name, header=None)
@@ -41,6 +31,17 @@ def calculate_sum_per_angle(file_name, input_file_path, output_file_path):
     final_sum_matrix.to_csv(output_file_path + file_name, index=False, header=False)
     print(file_name)
     print(each_file_dataframe.shape)
+
+
+# parameters
+num_files = 30
+code_try = 3
+segment_length = 5
+segment_overlap = segment_length / 2
+frame_per_second = 20
+nmf_rank = 20
+num_kinemes = 16
+config = "1_bdi"
 
 
 base_path = f"./../../../../Desktop/Contri_2/Cdg_files_try{code_try}_seg{segment_length}_fps{frame_per_second}/"
