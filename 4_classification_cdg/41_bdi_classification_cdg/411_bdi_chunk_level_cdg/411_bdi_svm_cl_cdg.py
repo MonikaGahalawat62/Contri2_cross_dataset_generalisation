@@ -18,7 +18,7 @@ from sklearn.svm import SVC
 
 
 def svm_method(time_duration, save_path_var):
-    code_try = 3
+    code_try = 4
     segment_length = 5
     segment_overlap = segment_length / 2
     frame_per_second = 20

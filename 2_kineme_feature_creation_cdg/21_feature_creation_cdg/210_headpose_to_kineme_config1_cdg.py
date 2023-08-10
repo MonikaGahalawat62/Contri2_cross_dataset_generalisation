@@ -11,7 +11,7 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 # basic parameters
-code_try = 3
+code_try = 4
 segment_length = 5
 segment_overlap = segment_length / 2
 frame_per_second = 20
