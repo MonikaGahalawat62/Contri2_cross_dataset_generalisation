@@ -18,10 +18,10 @@ from sklearn.model_selection import RepeatedKFold, RepeatedStratifiedKFold
 
 
 def log_reg_method(time_duration, save_path_var):
-    code_try = 4
+    code_try = 5
     segment_length = 5
     segment_overlap = segment_length / 2
-    frame_per_second = 20
+    frame_per_second = 25
     nmf_rank = 20
     num_kinemes = 16
     config = "1_bdi"
@@ -112,7 +112,7 @@ def log_reg_method(time_duration, save_path_var):
                 train_entire_data, test_entire_data = entire_data[train_idx], entire_data[test_idx]
                 # print(train_entire_data)
                 # print("Test data")
-                # print(test_entire_data)
+                print(test_entire_data)
                 # creating the separate data chunks and labels
                 X_train, X_test, y_train, y_test = [], [], [], []
                 # loop to traverse over all files in the training data
@@ -180,15 +180,15 @@ def log_reg_method(time_duration, save_path_var):
                 for test_index in range(0, len(test_entire_data)):
                     each_test_file = test_entire_data[test_index][0]
                     each_test_label = int(test_entire_data[test_index][1])
-                    # print(each_test_file, each_test_label)
+                    print(each_test_file, each_test_label)
                     read_test_file = pd.read_csv(input_data_path + each_test_file + ".csv", header=None)
                     total_test_file_duration = read_test_file.shape[1]
                     num_chunks_test_file = int(total_test_file_duration / chunk_kineme)
-                    # print(num_chunks_test_file)
+                    print(num_chunks_test_file)
                     start_test_val, end_test_val = 0, 0
                     for chunk_index_test in range(0, num_chunks_test_file):
                         end_test_val += chunk_kineme
-                        # print(start_test_val, end_test_val)
+                        print(start_test_val, end_test_val)
                         chunk_data_test = np.array(read_test_file.iloc[:, start_test_val:end_test_val])
                         chunk_data_test_pitch = np.absolute(chunk_data_test[0])
                         chunk_data_test_yaw = np.absolute(chunk_data_test[1])

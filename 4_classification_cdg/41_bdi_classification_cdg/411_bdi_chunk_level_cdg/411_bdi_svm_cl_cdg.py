@@ -18,10 +18,10 @@ from sklearn.svm import SVC
 
 
 def svm_method(time_duration, save_path_var):
-    code_try = 4
+    code_try = 5
     segment_length = 5
     segment_overlap = segment_length / 2
-    frame_per_second = 20
+    frame_per_second = 25
     nmf_rank = 20
     num_kinemes = 16
     config = "1_bdi"
