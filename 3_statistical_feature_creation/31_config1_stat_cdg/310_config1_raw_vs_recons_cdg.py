@@ -66,10 +66,10 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
 
 
 # parameters
-code_try = 4
+code_try = 5
 segment_length = 5
 segment_overlap = segment_length / 2
-frame_per_second = 20
+frame_per_second = 25
 nmf_rank = 20
 num_kinemes = 16
 config = "1_bdi"

@@ -35,10 +35,10 @@ def calculate_sum_per_angle(file_name, input_file_path, output_file_path):
 
 # parameters
 num_files = 30
-code_try = 4
+code_try = 5
 segment_length = 5
 segment_overlap = segment_length / 2
-frame_per_second = 20
+frame_per_second = 25
 nmf_rank = 20
 num_kinemes = 16
 config = "1_bdi"
