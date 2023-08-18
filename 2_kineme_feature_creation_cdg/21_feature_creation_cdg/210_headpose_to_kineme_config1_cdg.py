@@ -11,10 +11,10 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 # basic parameters
-code_try = 4
+code_try = 5
 segment_length = 5
 segment_overlap = segment_length / 2
-frame_per_second = 20
+frame_per_second = 25
 error_values_handled = 45  # all values above and below 45deg and -45deg have been either discarded, or interpolated
 angle_val_added = 180  # 180 has been added to all head pose values for better clustering and getting non-negative data
 # train_data_num = int(3*num_files*0.9) # number of train files
