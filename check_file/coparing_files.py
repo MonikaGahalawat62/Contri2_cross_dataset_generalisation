@@ -8,8 +8,8 @@ original_files = "./../../../Desktop/Contri_2/Facial_comparison/orig_extract_fil
 avg_original = "./../../../Desktop/Contri_2/Facial_comparison/orig_extract_files/avg_headpose/"
 cropped_files = "./../../../Desktop/Contri_2/Facial_comparison/crop_extract_files/crop_headpose_files/"
 avg_cropped = "./../../../Desktop/Contri_2/Facial_comparison/crop_extract_files/avg_crop/"
-new_file = "./../../../Desktop/Contri_2/Facial_comparison/orig_head_pose_file/test6/"
-new_file_save = "./../../../Desktop/Contri_2/Facial_comparison/orig_head_pose_file/test6_avg/"
+new_file = "./../../../Desktop/Contri_2/Facial_comparison/orig_head_pose_file/face_comp_ex/"
+new_file_save = "./../../../Desktop/Contri_2/Facial_comparison/orig_head_pose_file/face_comp_ex_avg/"
 # all folders path
 
 # file_list = os.listdir(original_files)
