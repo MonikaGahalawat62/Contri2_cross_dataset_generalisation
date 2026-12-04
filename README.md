@@ -1,7 +1,6 @@
-For journal paper, first looking at cross dataset generalisation of multiple datasets
+# On the validity of head motion patterns as generalisable depression biomarkers
+This is the official repository for the paper [On the validity of head motion patterns as generalisable depression biomarkers](https://arxiv.org/pdf/2302.09817v2.pdf)
 
-- Reviewed the two datasets and finalise similar configurations that can be implemented
-- Finalised the parameters for both datasets that allow parameters to be changed for both datasets
-- Implemented individual classification over these parameters
-- Finally, implemented cross-dataset generalisation based on classification for these two datasets
-- Looked at the combination of multiple datasets
+## Abstract: 
+Depression is a debilitating mood disorder negatively impacting millions worldwide. While researchers have explored multiple verbal and non-verbal behavioural cues for automated depression assessment, head motion has received little attention thus far. Further, the common practice of validating machine learning models via a single dataset can limit model generalisability. This work examines the effectiveness and generalisability of models utilising elementary head motion units, termed kinemes, for depression severity estimation. Specifically, we consider three depression datasets from different western cultures (German: AVEC2013, Australian: Blackdog and American: Pitt datasets) with varied contextual and recording settings to investigate the generalisability of the derived kineme patterns via two methods: (i) k-fold cross-validation over individual/multiple datasets, and (ii) model reuse on other datasets. Evaluating classification and regression performance with classical machine learning methods, our results show that: (1) head motion patterns are efficient biomarkers for estimating depression severity, achieving highly competitive performance for both classification and regression tasks on a variety of datasets, including achieving the second best Mean Absolute Error (MAE) on the AVEC2013 dataset, and (2) kineme-based features are more generalisable than (a) raw head motion descriptors for binary severity classification, and (b) other visual behavioural cues for severity estimation (regression).
+
